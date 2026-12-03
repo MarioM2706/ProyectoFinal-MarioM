@@ -30,6 +30,21 @@
 
   <main class="container">
     <!-- Encabezado y datos de la mesa actual -->
+     <h2 style="color: red;">
+
+     <?php 
+      // Iniciamos sesion
+      session_start();
+
+        if (isset($_SESSION['fallo']) && $_SESSION['fallo'] === true) { 
+              echo "Ya has pedido la cuenta no puedes pedir mas rondas";
+              unset($_SESSION['fallo']); // Borra el aviso para que no siga saliendo si recargan la página
+          }
+          
+      session_abort();
+      ?>
+
+     </h2><br>
     <section class="hero-banner">
       <span class="badge">COMANDA ACTIVA #104 &bull; TORRE DE LOS VENGADORES</span>
       <h2>TU PEDIDO Y TOTAL ACUMULADO</h2>
@@ -159,14 +174,38 @@
 
 
       <!-- Formulario para solicitar la cuenta al camarero -->
-      <form class="request-bill-form" action="#" method="POST">
-        <input type="hidden" name="comanda_id" value="104">
-        <input type="hidden" name="mesa_id" value="1">
+       <?php
+       // Conectamos con la base de datos
+        include __DIR__ . '/../includes/conexion.php';
 
-        <br>
+        // Obtenemos la mesa y la comanda donde estan todas las rondas del cliente en ese dia
+        $cliente = $_SESSION['dni'];
+        $hoy = date('Y-m-d');
+
+        // Consulta que obtiene el codigo y la mesa de la cuenta del cliente en ese dia
+        $consulta = "SELECT * FROM ronda WHERE cliente = '$cliente' AND fecha = '$hoy'";
+
+        //echo $consulta;
+        $resultado=mysqli_query($conn, $consulta);
+        echo mysqli_error($conn);
+    
+        // Guardamos los datos de la mesa en una variable
+        $datosronda=mysqli_fetch_assoc($resultado);
+
+            // Desglosamos cada campo en una variable diferente
+            $codmesa = $datosronda['mesa'];
+            $cuenta = $datosronda['codigoCuenta'];
+
+          // Ponemos los datos en el formulario
+          echo"<form class='request-bill-form' action='comprobar_cuenta.php' method='POST'>";
+          echo"<input type='hidden' name='cuenta' value='$cuenta'>"; 
+          echo"<input type='hidden' name='mesa' value='$codmesa'>";  
+
+          echo"<br>";  
+       ?>
 
       <?php
-    // Conectamos con la base de datos e iniciamos sesion
+    // Conectamos con la base de datos
     include __DIR__ . '/../includes/conexion.php';
 
     // Obtenemos el dni del usuario que tiene la sesion abierta y la fecha de hoy

@@ -20,7 +20,7 @@ use Mike42\Escpos\EscposImage;
 try {
 
     // Configurar impresora - Usar conexión de red
-    $ipImpresora = "192.168.36.170";  // Cambiar a la IP de tu impresora
+    $ipImpresora = "127.0.0.1";  // Cambiar a la IP de tu impresora (IP impresora Clase 192.168.36.170)
     $puertoImpresora = 9100;         // Puerto por defecto para impresoras ESC/POS
     $connector = new NetworkPrintConnector($ipImpresora, $puertoImpresora);
     $printer = new Printer($connector);
