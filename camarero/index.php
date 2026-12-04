@@ -214,7 +214,7 @@
       
                 // Comprobamos si el producto esta servido o no
                 $est = "";
-                if(!isset($row['servido'])==0){
+                if(!isset($row['servido'])==1){
                   $est = "checked";
                 }
       

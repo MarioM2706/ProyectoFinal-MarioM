@@ -69,13 +69,14 @@
           // Guardamos los datos de la mesa en una variable
           $datosmesa = mysqli_fetch_assoc($result);
 
+          // Inicializamos $codmesa a 0 por si el cliente no tiene mesa asignada
+          $codmesa = 0;
+
           // Desglosamos cada campo en una variable diferente si el array con los datos de la mesa existe
           if ($datosmesa) {
               $codmesa = $datosmesa['codMesa'];
               $nommesa = $datosmesa['nombre'];
               $comensales = $datosmesa['comensales'];
-
-
 
                // Mostramos los datos en la pagina
               echo "<div class='strip-item'>";
@@ -97,19 +98,11 @@
               echo "</div>";
           }
         ?>
-        <!--<div class="strip-item">
-          <span>Mesa asignada</span>
-          <strong>Mesa 01 &mdash; Torre Stark</strong>
-        </div>
-        <div class="strip-item">
-          <span>Titular</span>
-          <strong>Tony Stark (3 comensales)</strong>
-        </div>
-      </div>-->
+      </div> <!-- [NUEVO] Cierre correcto de session-strip -->
     </section>
 
     <!-- Distribución principal: Lista de artículos + Resumen económico -->
-    < class="order-layout">
+    <div class="order-layout">
         <?php
             // Conectamos con la base de datos e iniciamos sesion
             include __DIR__ . '/../includes/conexion.php';
@@ -118,12 +111,25 @@
             $cliente = $_SESSION['dni'];
             $hoy = date('Y-m-d');
 
-            $consulta = "SELECT SUM(cantidad) AS total FROM prodronda WHERE ronda IN (SELECT codigoRonda FROM ronda WHERE cliente='$cliente' AND fecha='$hoy')";
-            $resultado = mysqli_query($conn, $consulta);
-            $fila = mysqli_fetch_assoc($resultado);
+            
+            // Filtramos por la mesa actual del cliente y el cliente que ha iniciado sesion
+            // Si $codmesa es 0 (no tiene mesa), el total será 0
+            
+            $totalProductos = 0;
+            if ($codmesa > 0) {
+                $consulta = "SELECT SUM(cantidad) AS total 
+                             FROM prodronda 
+                             WHERE ronda IN (
+                                 SELECT codigoRonda 
+                                 FROM ronda 
+                                 WHERE mesa = '$codmesa' AND cliente = '$cliente' AND fecha = '$hoy'
+                             )";
+                $resultado = mysqli_query($conn, $consulta);
+                $fila = mysqli_fetch_assoc($resultado);
 
-            // Guardamos la cuenta del total de productos
-            $totalProductos = $fila['total'];
+                // Guardamos la cuenta del total de productos (0 si es NULL)
+                $totalProductos = $fila['total'] ? $fila['total'] : 0;
+            }
 
              // Mostramos los datos en la web
                 // Columna izquierda: Artículos pedidos
@@ -147,38 +153,42 @@
             $cliente = $_SESSION['dni'];
             $hoy = date('Y-m-d');
 
-            // Consulta que obtiene los datos de cada producto y la suma de cantidades pedidas hoy
-            $consulta = "SELECT p.nombre, p.precio, p.tag, SUM(pr.cantidad) AS cantidad_pedida
-                        FROM producto p
-                        INNER JOIN prodronda pr ON p.codProducto = pr.producto
-                        INNER JOIN ronda r ON pr.ronda = r.codigoRonda
-                        WHERE r.cliente = '$cliente' AND r.fecha = '$hoy'
-                        GROUP BY p.codProducto, p.nombre, p.precio, p.tag";
-            $resultado = mysqli_query($conn, $consulta);
+            // Solo consultamos los productos si el cliente tiene una mesa activa
+            if ($codmesa > 0) {
+                // Consulta que obtiene los datos de cada producto y la suma de cantidades pedidas hoy en esta mesa
+                $consulta = "SELECT p.nombre, p.precio, p.tag, SUM(pr.cantidad) AS cantidad_pedida
+                            FROM producto p
+                            INNER JOIN prodronda pr ON p.codProducto = pr.producto
+                            INNER JOIN ronda r ON pr.ronda = r.codigoRonda
+                            WHERE r.mesa = '$codmesa' AND r.cliente = '$cliente' AND r.fecha = '$hoy'
+                            GROUP BY p.codProducto, p.nombre, p.precio, p.tag";
+                $resultado = mysqli_query($conn, $consulta);
 
-            // Mostramos en la web
-            while ($row = mysqli_fetch_array($resultado)) {
-                $subtotal = $row['precio'] * $row['cantidad_pedida'];
+                // Mostramos en la web
+                while ($row = mysqli_fetch_array($resultado)) {
+                    $subtotal = $row['precio'] * $row['cantidad_pedida'];
 
-                // Artículos
-                echo "<article class='ordered-card'>";
-                    echo "<img src='' alt='".$row['nombre']."'>";
-                    echo "<div class='ordered-info'>";
-                        echo "<div class='ordered-top'>";
-                            echo "<span class='hero-tag tag-".$row['tag']."'>IRON MAN</span>";
+                    // Artículos
+                    echo "<article class='ordered-card'>";
+                        echo "<img src='' alt='".$row['nombre']."'>";
+                        echo "<div class='ordered-info'>";
+                            echo "<div class='ordered-top'>";
+                                echo "<span class='hero-tag tag-".$row['tag']."'>IRON MAN</span>";
+                            echo "</div>";
+                            echo "<h4>".$row['nombre']."</h4>";
+                            echo "<p class='item-note'>".$row['precio']." € / ud.</p>";
+                            echo "<div class='ordered-bottom'>";
+                                echo "<span class='qty-pill'>Cantidad: <strong>".$row['cantidad_pedida']." uds.</strong></span>";
+                                echo "<strong class='line-subtotal'>".number_format($subtotal, 2, ',', '.')." €</strong>";
+                            echo "</div>";
                         echo "</div>";
-                        echo "<h4>".$row['nombre']."</h4>";
-                        echo "<p class='item-note'>".$row['precio']." € / ud.</p>";
-                        echo "<div class='ordered-bottom'>";
-                            echo "<span class='qty-pill'>Cantidad: <strong>".$row['cantidad_pedida']." uds.</strong></span>";
-                            echo "<strong class='line-subtotal'>".number_format($subtotal, 2, ',', '.')." €</strong>";
-                        echo "</div>";
-                    echo "</div>";
-                echo "</article>";
+                    echo "</article>";
+                }
             }
             ?>
+        </div>
       </section>
-
+      <aside class="summary-panel">
 
       <!-- Formulario para solicitar la cuenta al camarero -->
        <?php
@@ -189,26 +199,27 @@
         $cliente = $_SESSION['dni'];
         $hoy = date('Y-m-d');
 
-        // Consulta que obtiene el codigo y la mesa de la cuenta del cliente en ese dia
-        $consulta = "SELECT * FROM ronda WHERE cliente = '$cliente' AND fecha = '$hoy'";
+        // Obtenemos la última ronda asociada a la mesa actual del cliente
+        $consulta = "SELECT * FROM ronda 
+                     WHERE mesa = '$codmesa' AND cliente = '$cliente' AND fecha = '$hoy' 
+                     ORDER BY codigoRonda DESC LIMIT 1";
 
         //echo $consulta;
-        $resultado=mysqli_query($conn, $consulta);
+        $resultado = mysqli_query($conn, $consulta);
         echo mysqli_error($conn);
     
-        // Guardamos los datos de la mesa en una variable
-        $datosronda=mysqli_fetch_assoc($resultado);
+        // Guardamos los datos de la ronda en una variable
+        $datosronda = mysqli_fetch_assoc($resultado);
 
-            // Desglosamos cada campo en una variable diferente
-            $codmesa = $datosronda['mesa'];
-            $cuenta = $datosronda['codigoCuenta'];
+        // Desglosamos cada campo en una variable diferente
+        $cuenta = $datosronda ? $datosronda['codigoCuenta'] : "C".$cliente;
 
-          // Ponemos los datos en el formulario
-          echo"<form class='request-bill-form' action='comprobar_cuenta.php' method='POST'>";
-          echo"<input type='hidden' name='cuenta' value='$cuenta'>"; 
-          echo"<input type='hidden' name='mesa' value='$codmesa'>";  
+          // Ponemos los datos en el formulario usando la mesa actual del cliente
+          echo "<form class='request-bill-form' action='comprobar_cuenta.php' method='POST'>";
+          echo "<input type='hidden' name='cuenta' value='$cuenta'>"; 
+          echo "<input type='hidden' name='mesa' value='$codmesa'>";  
 
-          echo"<br>";  
+          echo "<br>";  
        ?>
 
       <?php
@@ -219,31 +230,34 @@
     $cliente = $_SESSION['dni'];
     $hoy = date('Y-m-d');
 
-    // Consulta que obtiene los datos de cada producto y la suma de cantidades pedidas hoy
-    $consulta = "SELECT p.nombre, p.precio, p.tag, SUM(pr.cantidad) AS cantidad_pedida
-                 FROM producto p
-                 INNER JOIN prodronda pr ON p.codProducto = pr.producto
-                 INNER JOIN ronda r ON pr.ronda = r.codigoRonda
-                 WHERE r.cliente = '$cliente' AND r.fecha = '$hoy'
-                 GROUP BY p.codProducto, p.nombre, p.precio, p.tag";
-    $resultado = mysqli_query($conn, $consulta);
-
     // Variables
     $base = 0;  // Precio base
     $iva = 10;  // Porcentaje de iva
 
     echo "<div class='receipt-lines'>";
 
-    // Recorremos solo las líneas de productos
-    while ($row = mysqli_fetch_array($resultado)) {
-        $precioprod = (float)$row['precio'] * (int)$row['cantidad_pedida'];     // Precio del total de la cantidad de cada productos
-        $base = $base + $precioprod;                                            // Precio base sin iva
+    // Calculamos las líneas del ticket filtrando por la mesa actual ($codmesa)
+    if ($codmesa > 0) {
+        // Consulta que obtiene los datos de cada producto y la suma de cantidades pedidas hoy en esta mesa
+        $consulta = "SELECT p.nombre, p.precio, p.tag, SUM(pr.cantidad) AS cantidad_pedida
+                     FROM producto p
+                     INNER JOIN prodronda pr ON p.codProducto = pr.producto
+                     INNER JOIN ronda r ON pr.ronda = r.codigoRonda
+                     WHERE r.mesa = '$codmesa' AND r.cliente = '$cliente' AND r.fecha = '$hoy'
+                     GROUP BY p.codProducto, p.nombre, p.precio, p.tag";
+        $resultado = mysqli_query($conn, $consulta);
 
-        // Mostramos
-        echo "<div class='receipt-row'>";
-            echo "<span>".$row['cantidad_pedida']."x ".$row['nombre']."</span>";
-            echo "<span>".$precioprod." €</span>";
-        echo "</div>";
+        // Recorremos solo las líneas de productos
+        while ($row = mysqli_fetch_array($resultado)) {
+            $precioprod = (float)$row['precio'] * (int)$row['cantidad_pedida'];     // Precio del total de la cantidad de cada productos
+            $base = $base + $precioprod;                                            // Precio base sin iva
+
+            // Mostramos
+            echo "<div class='receipt-row'>";
+                echo "<span>".$row['cantidad_pedida']."x ".$row['nombre']."</span>";
+                echo "<span>".$precioprod." €</span>";
+            echo "</div>";
+        }
     }
 
     echo "</div>";
@@ -272,6 +286,7 @@
   <a href="carta.php" class="btn-continue">SEGUIR PIDIENDO DE LA CARTA</a>
 </form>
 </aside>
+</div>
 
   </main>
 
