@@ -40,8 +40,6 @@
               echo "Ya has pedido la cuenta no puedes pedir mas rondas";
               unset($_SESSION['fallo']); // Borra el aviso para que no siga saliendo si recargan la página
           }
-          
-      session_abort();
       ?>
 
      </h2><br>
@@ -51,44 +49,53 @@
       <p>Consulta en tiempo real los platos solicitados por tu mesa, su estado de preparación y el importe total acumulado hasta el momento.</p>
 
       <div class="session-strip">
-        <?php 
-            // Iniciamos sesion y conectamos con la base de datos
-            session_start();
-            include __DIR__ . '/../includes/conexion.php';
+        <?php
+          // conectamos con la base de datos
+          include __DIR__ . '/../includes/conexion.php';
 
-            // Obtenemos los datos de la mesa que tiene asignada el cliente
+          // Obtenemos los datos de la mesa que tiene asignada el cliente
 
-            // Primero necesitamos el dni del cliente que ha iniciado la sesion
-            $cliente = $_SESSION['dni'];
+          // Primero necesitamos el dni del cliente que ha iniciado la sesion
+          $cliente = $_SESSION['dni'];
 
-            // Luego el nombre del usuario
-            $nombre = $_SESSION['nomu'];
-    
-            // Obtenemos todos los datos de la mesa
-            $consulta = "SELECT * FROM mesa WHERE dueño='$cliente'";
-            //echo $consulta;
-            $result=mysqli_query($conn, $consulta);
-            echo mysqli_error($conn);
-    
-            // Guardamos los datos de la mesa en una variable
-            $datosmesa=mysqli_fetch_assoc($result);
+          // Luego el nombre del usuario
+          $nombre = $_SESSION['nomu'];
 
-            // Desglosamos cada campo en una variable diferente
-            $codmesa = $datosmesa['codMesa'];
-            $nommesa = $datosmesa['nombre'];
-            $zonamesa = $datosmesa['zona'];
-            $comensales = $datosmesa['comensales'];
+          // Obtenemos todos los datos de la mesa
+          $consulta = "SELECT * FROM mesa WHERE dueño='$cliente'";
+          //echo $consulta;
+          $result = mysqli_query($conn, $consulta);
 
-            // Mostramos los datos en la pagina
-            echo "<div class='strip-item'>";
-                echo "<span>Mesa asignada</span>";
-                echo "<strong>Mesa ".$codmesa." &mdash; ".$nommesa."</strong>";
-            echo "</div>";
-            echo "<div class='strip-item'>";
-                echo "<span>Titular</span>";
-                echo "<strong>".$nombre." (".$comensales." comensales)</strong>";
-            echo "</div>";
+          // Guardamos los datos de la mesa en una variable
+          $datosmesa = mysqli_fetch_assoc($result);
 
+          // Desglosamos cada campo en una variable diferente si el array con los datos de la mesa existe
+          if ($datosmesa) {
+              $codmesa = $datosmesa['codMesa'];
+              $nommesa = $datosmesa['nombre'];
+              $comensales = $datosmesa['comensales'];
+
+
+
+               // Mostramos los datos en la pagina
+              echo "<div class='strip-item'>";
+                  echo "<span>Mesa asignada</span>";
+                  echo "<strong>Mesa ".$codmesa." &mdash; ".$nommesa."</strong>";
+              echo "</div>";
+              echo "<div class='strip-item'>";
+                  echo "<span>Titular</span>";
+                  echo "<strong>".$nombre." (".$comensales." comensales)</strong>";
+              echo "</div>";
+          } else {
+              echo "<div class='strip-item'>";
+                  echo "<span>Mesa asignada</span>";
+                  echo "<strong>Sin mesa activa</strong>";
+              echo "</div>";
+              echo "<div class='strip-item'>";
+                  echo "<span>Titular</span>";
+                  echo "<strong>".$nombre."</strong>";
+              echo "</div>";
+          }
         ?>
         <!--<div class="strip-item">
           <span>Mesa asignada</span>
