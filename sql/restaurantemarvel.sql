@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 25-11-2026 a las 20:50:09
+-- Tiempo de generación: 04-12-2026 a las 01:14:53
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.0.30
 
@@ -20,9 +20,39 @@ SET time_zone = "+00:00";
 --
 -- Base de datos: `restaurantemarvel`
 --
-DROP DATABASE IF EXISTS `restaurantemarvel`;
-CREATE DATABASE IF NOT EXISTS `restaurantemarvel` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
-USE `restaurantemarvel`;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `cerrada`
+--
+
+CREATE TABLE `cerrada` (
+  `mesa` int(11) NOT NULL,
+  `camarero` varchar(255) NOT NULL,
+  `hora` time NOT NULL,
+  `dia` date NOT NULL,
+  `idPago` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `cerrada`
+--
+
+INSERT INTO `cerrada` (`mesa`, `camarero`, `hora`, `dia`, `idPago`) VALUES
+(2, '445533221N', '23:08:50', '2026-12-03', 1),
+(4, '445533221N', '23:08:54', '2026-12-03', 2),
+(1, '445533221N', '23:25:10', '2026-12-03', 3),
+(1, '445533221N', '23:25:14', '2026-12-03', 4),
+(5, '445533221N', '23:28:23', '2026-12-03', 5),
+(1, '445533221N', '23:28:30', '2026-12-03', 6),
+(3, '445533221N', '00:33:30', '2026-12-04', 7),
+(1, '445533221N', '00:44:32', '2026-12-04', 8),
+(3, '445533221N', '00:44:33', '2026-12-04', 9),
+(2, '445533221N', '00:45:46', '2026-12-04', 10),
+(3, '445533221N', '00:45:47', '2026-12-04', 11),
+(3, '445533221N', '01:02:40', '2026-12-04', 12),
+(1, '445533221N', '01:03:48', '2026-12-04', 13);
 
 -- --------------------------------------------------------
 
@@ -66,8 +96,8 @@ CREATE TABLE `mesa` (
 --
 
 INSERT INTO `mesa` (`codMesa`, `ocupada`, `nombre`, `descripcion`, `comensales`, `zona`, `dueño`) VALUES
-(1, 0, 'Torre Stark', 'Mesa panorámica junto a la vitrina de armaduras Mark I–VII con iluminación reactor.', 4, 'Sector central', NULL),
-(2, 1, 'Asgard', 'Mesa rústica de madera tallada presidida por una réplica del Mjölnir iluminada.', 2, 'Zona norte', '112233445J'),
+(1, 1, 'Torre Stark', 'Mesa panorámica junto a la vitrina de armaduras Mark I–VII con iluminación reactor.', 4, 'Sector central', '112233445J'),
+(2, 0, 'Asgard', 'Mesa rústica de madera tallada presidida por una réplica del Mjölnir iluminada.', 2, 'Zona norte', NULL),
 (3, 0, 'Wakanda', 'Reservado semi-privado con acabados en negro mate y destellos púrpura de Vibranium.', 4, 'Zona VIP', NULL),
 (4, 0, 'Sanctum', 'Rincón místico bajo la vidriera del Sanctum Sanctorum, ideal para grupos tranquilos.', 4, 'Zona Oeste', NULL),
 (5, 0, 'Helicarrier', 'Mesa imperial de mando diseñada para escuadrones completos y celebraciones de equipo.', 6, 'Puente de Mando', NULL);
@@ -90,11 +120,8 @@ CREATE TABLE `prodronda` (
 --
 
 INSERT INTO `prodronda` (`ronda`, `producto`, `cantidad`, `servido`) VALUES
-(20, 8, 3, 0),
-(21, 8, 3, 0),
-(22, 4, 2, 0),
-(22, 8, 5, 0),
-(22, 9, 1, 0);
+(35, 5, 1, 0),
+(36, 9, 1, 0);
 
 -- --------------------------------------------------------
 
@@ -117,12 +144,12 @@ CREATE TABLE `producto` (
 --
 
 INSERT INTO `producto` (`codProducto`, `precio`, `stock`, `nombre`, `cat`, `tag`, `descprod`) VALUES
-(4, 14.5, 28, 'Hamburguesa Reactor Arc', 3, 'golden', 'Doble carne de ternera madurada, queso cheddar fundido, bacon crujiente, cebolla caramelizada y salsa secreta Stark en pan brioche negro.'),
-(5, 12, 100, 'Shawarma Batalla de NY', 3, 'red', 'Pan pita artesanal relleno de pollo especiado al estilo tradicional, vegetales frescos, salsa de yogur con ajo y toque picante.'),
+(4, 14.5, 24, 'Hamburguesa Reactor Arc', 3, 'golden', 'Doble carne de ternera madurada, queso cheddar fundido, bacon crujiente, cebolla caramelizada y salsa secreta Stark en pan brioche negro.'),
+(5, 12, 94, 'Shawarma Batalla de NY', 3, 'red', 'Pan pita artesanal relleno de pollo especiado al estilo tradicional, vegetales frescos, salsa de yogur con ajo y toque picante.'),
 (6, 18.9, 0, 'Costillas Gamma XL', 3, 'green', 'Costillar de cerdo asado a baja temperatura durante 8 horas, glaseado con barbacoa ahumada y acompañado de patatas rústicas.'),
-(7, 11.5, 80, 'Chimichangas del Mercenario', 3, 'red', 'Dos tortillas de trigo crujientes rellenas de ternera desmechada, frijoles negros, queso fundido, guacamole y pico de gallo.'),
-(8, 6.5, 119, 'Elixir del Trueno', 1, 'cyan', 'Bebida refrescante sin alcohol de frutos azules, lima, menta fresca y tónica con destellos cítricos servida en jarra helada.'),
-(9, 7.5, 36, 'Mousse de Vibranium', 4, 'purple', 'Mousse intenso de chocolate negro 70% con corazón de arándanos silvestres de Wakanda y crujiente de galleta de cacao.');
+(7, 11.5, 77, 'Chimichangas del Mercenario', 3, 'red', 'Dos tortillas de trigo crujientes rellenas de ternera desmechada, frijoles negros, queso fundido, guacamole y pico de gallo.'),
+(8, 6.5, 105, 'Elixir del Trueno', 1, 'cyan', 'Bebida refrescante sin alcohol de frutos azules, lima, menta fresca y tónica con destellos cítricos servida en jarra helada.'),
+(9, 7.5, 32, 'Mousse de Vibranium', 4, 'purple', 'Mousse intenso de chocolate negro 70% con corazón de arándanos silvestres de Wakanda y crujiente de galleta de cacao.');
 
 -- --------------------------------------------------------
 
@@ -143,10 +170,8 @@ CREATE TABLE `ronda` (
 --
 
 INSERT INTO `ronda` (`codigoRonda`, `codigoCuenta`, `fecha`, `cliente`, `mesa`) VALUES
-(19, 'C112233445J', '2026-11-25', '112233445J', 2),
-(20, 'C112233445J', '2026-11-25', '112233445J', 2),
-(21, 'C112233445J', '2026-11-25', '112233445J', 2),
-(22, 'C112233445J', '2026-11-25', '112233445J', 2);
+(35, 'C112233445J', '2026-12-04', '112233445J', 3),
+(36, 'C112233445J', '2026-12-04', '112233445J', 1);
 
 -- --------------------------------------------------------
 
@@ -179,6 +204,13 @@ INSERT INTO `usuario` (`dni`, `contra`, `baneado`, `rol`, `email`, `nombre`, `ap
 --
 -- Índices para tablas volcadas
 --
+
+--
+-- Indices de la tabla `cerrada`
+--
+ALTER TABLE `cerrada`
+  ADD PRIMARY KEY (`idPago`),
+  ADD KEY `mesa` (`mesa`);
 
 --
 -- Indices de la tabla `cocina`
@@ -227,6 +259,12 @@ ALTER TABLE `usuario`
 --
 
 --
+-- AUTO_INCREMENT de la tabla `cerrada`
+--
+ALTER TABLE `cerrada`
+  MODIFY `idPago` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+
+--
 -- AUTO_INCREMENT de la tabla `cocina`
 --
 ALTER TABLE `cocina`
@@ -248,11 +286,17 @@ ALTER TABLE `producto`
 -- AUTO_INCREMENT de la tabla `ronda`
 --
 ALTER TABLE `ronda`
-  MODIFY `codigoRonda` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
+  MODIFY `codigoRonda` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=37;
 
 --
 -- Restricciones para tablas volcadas
 --
+
+--
+-- Filtros para la tabla `cerrada`
+--
+ALTER TABLE `cerrada`
+  ADD CONSTRAINT `cerrada_ibfk_1` FOREIGN KEY (`mesa`) REFERENCES `mesa` (`codMesa`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
 -- Filtros para la tabla `mesa`
