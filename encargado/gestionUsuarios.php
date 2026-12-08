@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="../css/estilo_gestionusuario.css">
 </head>
 <body>
-  <!-- Incluimos la seguridad -->
+  <!-- Incluimos la seguridad e iniciamos sesion -->
    <?php include("seguridad_encargado.php"); ?>
 
   <!-- Barra de navegación principal del encargado -->
@@ -34,6 +34,14 @@
   <main class="container">
     <!-- Encabezado de sección -->
     <section class="hero-banner">
+      <h3 style="color: red;">
+            <?php 
+                if (isset($_SESSION['fallo']) && $_SESSION['fallo'] === true) { 
+                      echo "No te puedes bloquear a ti mismo";
+                      unset($_SESSION['fallo']); // Borra el aviso para que no siga saliendo si recargan la página
+                  } 
+              ?>
+          </h3><br>
       <span class="badge">CONTROL DE ACCESO S.H.I.E.L.D. &bull; NIVEL DIRECTOR</span>
       <h2>GESTIÓN DE USUARIOS Y PERSONAL</h2>
       <p>Registra nuevos camareros y encargados en el sistema o bloquea el acceso a cuentas de clientes, camareros y encargados cuando sea necesario.</p>
