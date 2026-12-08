@@ -21,10 +21,10 @@
         <h1>STARK BISTRO</h1>
       </div>
       <nav class="nav-links" aria-label="Menú principal de administración">
-        <a href="index.php" class="active">Inicio</a>
+        <a href="index.php">Inicio</a>
         <a href="gestionUsuarios.php">Gestionar Usuarios</a>
         <a href="gestionProductos.php">Gestionar Productos</a>
-        <a href="cuentas.php">Gestionar Cuentas</a>
+        <a href="cuentas.php" class="active">Gestionar Cuentas</a>
         <a href="../includes/cerrarsesion.php" class="btn-nav">Cerrar Sesion</a>
       </nav>
     </div>
@@ -37,27 +37,7 @@
       <h2>CORRECCIÓN Y GESTIÓN DE CUENTAS</h2>
       <p>Selecciona una comanda para modificar cantidades erróneas, eliminar productos duplicados y registrar el motivo del ajuste en el sistema.</p>
     </section>
-
-    <!-- Barra de búsqueda y filtro de cuentas -->
-    <form class="filter-bar" action="#" method="GET">
-      <div class="filter-group">
-        <label for="buscar-cuenta">Buscar ticket o cliente</label>
-        <input type="text" id="buscar-cuenta" name="q" placeholder="Ej. #105, Mesa 02, Jane Foster...">
-      </div>
-
-      <div class="filter-group">
-        <label for="filtro-estado">Estado de la cuenta</label>
-        <select id="filtro-estado" name="estado">
-          <option value="todas">Todas las cuentas</option>
-          <option value="abierta">Abiertas en sala</option>
-          <option value="cobrada" selected>Cobradas (Revisar errores)</option>
-          <option value="rectificada">Rectificadas</option>
-        </select>
-      </div>
-
-      <button type="submit" class="btn-filter">FILTRAR CUENTAS</button>
-    </form>
-
+    
     <!-- Área principal: Lista de cuentas a la izquierda + Editor a la derecha -->
     <div class="workspace-grid">
 

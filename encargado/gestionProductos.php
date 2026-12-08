@@ -43,7 +43,7 @@
       <div class="section-heading">
         <div>
           <span class="section-kicker">ALTA EN CATÁLOGO</span>
-          <h3 id="titulo-nuevo-producto">2. AÑADIR PRODUCTO A LA CARTA</h3>
+          <h3 id="titulo-nuevo-producto">1. AÑADIR PRODUCTO A LA CARTA</h3>
         </div>
       </div>
 
@@ -112,7 +112,7 @@
       <div class="section-heading">
         <div>
           <span class="section-kicker">CONTROL DE EXISTENCIAS Y PRECIOS</span>
-          <h3 id="titulo-inventario">3. PRODUCTOS DE LA CARTA Y STOCK</h3>
+          <h3 id="titulo-inventario">2. PRODUCTOS DE LA CARTA Y STOCK</h3>
         </div>
       </div>
 
