@@ -108,7 +108,7 @@ try {
     $printer->cut();
     $printer->close();
 
-    echo "Ticket enviado a la impresora";
+    header("LOCATION:index.php");
 
 } catch (Throwable $e) {
     echo "Error al imprimir ticket: " . get_class($e) . " - " . $e->getMessage()
