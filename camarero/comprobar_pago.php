@@ -15,6 +15,14 @@
     $result = mysqli_query($conn, $consulta);
     echo mysqli_error($conn);
 
+    // Obtenemos el idPago recién añadido a la tabla cerrada
+    $pago = mysqli_insert_id($conn);
+
+    // Actualizamos las rondas para que tengan el idpago de la cuenta que se ha pagado
+    $consulta3 = "UPDATE `ronda` SET `pago` = '$pago' WHERE `mesa` = '$mesa' AND `pago` IS NULL";
+    $result3 = mysqli_query($conn, $consulta3);
+    echo mysqli_error($conn);
+
     // Liberamos la mesa para que este disponible
     $consulta2 = "UPDATE `mesa` SET `ocupada`= 0, `dueño` = NULL WHERE `codMesa` = '$mesa'";
     $result2 = mysqli_query($conn, $consulta2);

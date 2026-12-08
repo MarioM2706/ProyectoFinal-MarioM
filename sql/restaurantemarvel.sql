@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 04-12-2026 a las 01:14:53
+-- Tiempo de generación: 04-12-2026 a las 14:02:25
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.0.30
 
@@ -34,25 +34,6 @@ CREATE TABLE `cerrada` (
   `dia` date NOT NULL,
   `idPago` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Volcado de datos para la tabla `cerrada`
---
-
-INSERT INTO `cerrada` (`mesa`, `camarero`, `hora`, `dia`, `idPago`) VALUES
-(2, '445533221N', '23:08:50', '2026-12-03', 1),
-(4, '445533221N', '23:08:54', '2026-12-03', 2),
-(1, '445533221N', '23:25:10', '2026-12-03', 3),
-(1, '445533221N', '23:25:14', '2026-12-03', 4),
-(5, '445533221N', '23:28:23', '2026-12-03', 5),
-(1, '445533221N', '23:28:30', '2026-12-03', 6),
-(3, '445533221N', '00:33:30', '2026-12-04', 7),
-(1, '445533221N', '00:44:32', '2026-12-04', 8),
-(3, '445533221N', '00:44:33', '2026-12-04', 9),
-(2, '445533221N', '00:45:46', '2026-12-04', 10),
-(3, '445533221N', '00:45:47', '2026-12-04', 11),
-(3, '445533221N', '01:02:40', '2026-12-04', 12),
-(1, '445533221N', '01:03:48', '2026-12-04', 13);
 
 -- --------------------------------------------------------
 
@@ -115,14 +96,6 @@ CREATE TABLE `prodronda` (
   `servido` tinyint(1) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
---
--- Volcado de datos para la tabla `prodronda`
---
-
-INSERT INTO `prodronda` (`ronda`, `producto`, `cantidad`, `servido`) VALUES
-(35, 5, 1, 0),
-(36, 9, 1, 0);
-
 -- --------------------------------------------------------
 
 --
@@ -162,16 +135,9 @@ CREATE TABLE `ronda` (
   `codigoCuenta` varchar(255) NOT NULL,
   `fecha` date NOT NULL,
   `cliente` varchar(255) NOT NULL,
-  `mesa` int(11) NOT NULL
+  `mesa` int(11) NOT NULL,
+  `pago` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
-
---
--- Volcado de datos para la tabla `ronda`
---
-
-INSERT INTO `ronda` (`codigoRonda`, `codigoCuenta`, `fecha`, `cliente`, `mesa`) VALUES
-(35, 'C112233445J', '2026-12-04', '112233445J', 3),
-(36, 'C112233445J', '2026-12-04', '112233445J', 1);
 
 -- --------------------------------------------------------
 
@@ -246,7 +212,8 @@ ALTER TABLE `producto`
 ALTER TABLE `ronda`
   ADD PRIMARY KEY (`codigoRonda`,`codigoCuenta`),
   ADD KEY `cliente` (`cliente`,`mesa`),
-  ADD KEY `mesa` (`mesa`);
+  ADD KEY `mesa` (`mesa`),
+  ADD KEY `pago` (`pago`);
 
 --
 -- Indices de la tabla `usuario`
@@ -322,7 +289,8 @@ ALTER TABLE `producto`
 --
 ALTER TABLE `ronda`
   ADD CONSTRAINT `ronda_ibfk_1` FOREIGN KEY (`cliente`) REFERENCES `usuario` (`dni`) ON UPDATE CASCADE,
-  ADD CONSTRAINT `ronda_ibfk_2` FOREIGN KEY (`mesa`) REFERENCES `mesa` (`codMesa`) ON UPDATE CASCADE;
+  ADD CONSTRAINT `ronda_ibfk_2` FOREIGN KEY (`mesa`) REFERENCES `mesa` (`codMesa`) ON UPDATE CASCADE,
+  ADD CONSTRAINT `ronda_ibfk_3` FOREIGN KEY (`pago`) REFERENCES `cerrada` (`idPago`) ON DELETE CASCADE ON UPDATE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

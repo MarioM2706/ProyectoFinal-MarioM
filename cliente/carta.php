@@ -24,6 +24,7 @@
         <a href="carta.php" class="active">Carta</a>
         <!--<a href="#datos-pedido">Finalizar Pedido</a>-->
         <a href="pedido_cliente.php">Mi pedido</a>
+        <a href="historial_pedidos.php">Mis pedidos</a>
         <!--<a href="index.html" class="btn-nav">Acceso Agente</a>-->
         <a href="../includes/cerrarsesion.php" class="btn-nav">Cerrar Sesion</a>
       </nav>

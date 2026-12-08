@@ -21,6 +21,7 @@
         <h1>STARK BISTRO</h1>
       </div>
       <nav class="nav-links">
+        <a href="historial_pedidos.php" class="active">Mis pedidos</a>
         <a href="../includes/cerrarsesion.php" class="btn-nav">Cerrar Sesion</a>
       </nav>
     </div>

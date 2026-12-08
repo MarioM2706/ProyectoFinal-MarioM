@@ -42,7 +42,9 @@
         // Obtenemos las variables necesarias para la insercion en la tabla ronda
         $hoy = date('Y-m-d');
         $mesa = $_SESSION['codMesa'];
-        $codCuenta = "C".$cliente;
+        $alea = random_int(0, 99.999);
+        $_SESSION['cuenta'] = $alea."C".$cliente;
+        $codCuenta = $_SESSION['cuenta'];
         
         // Insertamos una nueva ronda a la mesa del cliente
         $consulta2 = "INSERT INTO `ronda`(`codigoRonda`, `codigoCuenta`, `fecha`, `cliente`, `mesa`) VALUES (NULL,'$codCuenta','$hoy','$cliente','$mesa')";

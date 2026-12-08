@@ -201,7 +201,7 @@
                 echo "<div class='orders-list'>";
       
                 // 2. Pedidos de ESTA mesa en el día de hoy (usando $consulta2)
-                $consulta2 = "SELECT p.nombre, p.precio, p.tag, pr.ronda, pr.servido, SUM(pr.cantidad) AS cantidad_pedida
+                $consulta2 = "SELECT p.nombre, p.precio, p.tag, pr.ronda, pr.servido, r.codigoCuenta, SUM(pr.cantidad) AS cantidad_pedida
                               FROM producto p
                               INNER JOIN prodronda pr ON p.codProducto = pr.producto
                               INNER JOIN ronda r ON pr.ronda = r.codigoRonda
@@ -241,6 +241,7 @@
               // Formulario 2: Marcar como pagada y liberar mesa
               echo "<form class='payment-form' action='comprobar_pago.php' method='POST'>";
                 echo "<input type='hidden' name='mesa_id' value='".$codmesa."'>";
+                echo "<input type='hidden' name='cuenta_id' value='".!isset($row['codigoCuenta'])."'>";
                 echo "<input type='hidden' name='accion' value='pagar_y_liberar'>";
       
                 echo "<div class='payment-row'>";
