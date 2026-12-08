@@ -48,18 +48,18 @@
         </div>
       </div>
 
-      <form class="panel-card border-cyan" action="#" method="POST">
+      <form class="panel-card border-cyan" action="altas.php" method="POST" enctype="multipart/form-data">
         <input type="hidden" name="accion" value="alta_personal">
 
         <div class="staff-form-grid">
           <div class="input-group">
-            <label for="staff-nombre">Nombre completo</label>
-            <input type="text" id="staff-nombre" name="nombre" placeholder="Ej. Natasha Romanoff" required>
+            <label for="staff-nombre">Nombre</label>
+            <input type="text" id="staff-nombre" name="nombre" placeholder="Ej. Natasha" required>
           </div>
 
           <div class="input-group">
-            <label for="staff-alias">ID / Alias de Agente</label>
-            <input type="text" id="staff-alias" name="alias_agente" placeholder="Ej. Agente Romanoff" required>
+            <label for="staff-alias">Apellidos del Agente</label>
+            <input type="text" id="staff-alias" name="apellidos" placeholder="Ej. Romanoff" required>
           </div>
 
           <div class="input-group">
@@ -68,26 +68,19 @@
           </div>
 
           <div class="input-group">
-            <label for="staff-telefono">Teléfono de contacto</label>
-            <input type="tel" id="staff-telefono" name="telefono" placeholder="+34 600 111 222" required>
+            <label for="staff-telefono">Id del Agente</label>
+            <input 
+            type="text" id="dni" name="dni" placeholder="112233445A" required maxlength="10">
           </div>
 
           <div class="input-group">
             <label for="staff-rol">Rol asignado</label>
             <select id="staff-rol" name="rol" required>
-              <option value="camarero">Camarero (Control de mesas y servicio)</option>
-              <option value="encargado">Encargado (Administración total y caja)</option>
+              <option value="1">Camarero (Control de mesas y servicio)</option>
+              <option value="2">Encargado (Administración total y caja)</option>
             </select>
           </div>
 
-          <div class="input-group">
-            <label for="staff-turno">Turno habitual</label>
-            <select id="staff-turno" name="turno" required>
-              <option value="manana">Turno Mañana (09:00 - 17:00)</option>
-              <option value="noche">Turno Noche (17:00 - 01:00)</option>
-              <option value="completo">Jornada Partida / Guardia</option>
-            </select>
-          </div>
 
           <div class="input-group">
             <label for="staff-password">Clave de autorización inicial</label>
@@ -99,6 +92,11 @@
             <input type="password" id="staff-password-confirm" name="password_confirm" placeholder="Repite la contraseña" minlength="8" required>
           </div>
         </div>
+
+        <div class="input-group">
+            <label for="staff-password">Imagen del Agente</label>
+            <input type="file" name="imagen" required>
+          </div>
 
         <div class="form-footer-actions">
           <p class="helper-note">El nuevo miembro podrá iniciar sesión inmediatamente desde el portal principal con su correo y clave asignada.</p>
@@ -120,35 +118,6 @@
         </div>
       </div>
 
-      <!-- Barra de búsqueda y filtros -->
-      <form class="filter-bar" action="#" method="GET">
-        <div class="filter-group">
-          <label for="buscar-usuario">Buscar usuario</label>
-          <input type="text" id="buscar-usuario" name="q" placeholder="Nombre, alias o correo electrónico...">
-        </div>
-
-        <div class="filter-group">
-          <label for="filtrar-rol">Filtrar por rol</label>
-          <select id="filtrar-rol" name="rol">
-            <option value="todos">Todos los roles</option>
-            <option value="encargado">Encargados</option>
-            <option value="camarero">Camareros</option>
-            <option value="cliente">Clientes</option>
-          </select>
-        </div>
-
-        <div class="filter-group">
-          <label for="filtrar-estado">Estado de la cuenta</label>
-          <select id="filtrar-estado" name="estado">
-            <option value="todos">Todos los estados</option>
-            <option value="activo">Activos</option>
-            <option value="bloqueado">Bloqueados</option>
-          </select>
-        </div>
-
-        <button type="submit" class="btn-filter">FILTRAR USUARIOS</button>
-      </form>
-
       <!-- Tabla de usuarios -->
       <div class="panel-card border-red">
         <div class="table-responsive">
@@ -163,175 +132,76 @@
               </tr>
             </thead>
             <tbody>
-              <!-- Usuario 1: Encargado activo -->
-              <tr>
-                <td>
-                  <div class="user-cell">
-                    <strong>Maria Hill</strong>
-                    <span>ID #EMP-002 &bull; Subdirectora</span>
-                  </div>
-                </td>
-                <td><span class="role-pill role-manager">ENCARGADO</span></td>
-                <td>
-                  <div class="contact-cell">
-                    <span>m.hill@starkbistro.com</span>
-                    <small>Turno Completo</small>
-                  </div>
-                </td>
-                <td><span class="status-badge status-active">ACTIVO</span></td>
-                <td>
-                  <form class="block-form" action="#" method="POST">
-                    <input type="hidden" name="usuario_id" value="2">
-                    <input type="hidden" name="accion" value="bloquear">
-                    <select name="motivo_bloqueo" aria-label="Motivo de bloqueo para Maria Hill" required>
-                      <option value="baja_personal">Baja / Fin de turno</option>
-                      <option value="seguridad">Brecha de seguridad</option>
-                      <option value="normas">Incumplimiento interno</option>
-                    </select>
-                    <button type="submit" class="btn-table btn-block">Bloquear</button>
-                  </form>
-                </td>
-              </tr>
+              <?php
+              // Conectamos con la base de datos
+              include __DIR__ . '/../includes/conexion.php';
+              
+              // Obtenemos los datos de todos los usuarios
+              $consulta="Select * from usuario";
+              $result=mysqli_query($conn,$consulta);
 
-              <!-- Usuario 2: Camarero activo -->
-              <tr>
-                <td>
-                  <div class="user-cell">
-                    <strong>Peter Parker</strong>
-                    <span>ID #EMP-014 &bull; Agente de Sala</span>
-                  </div>
-                </td>
-                <td><span class="role-pill role-waiter">CAMARERO</span></td>
-                <td>
-                  <div class="contact-cell">
-                    <span>p.parker@starkbistro.com</span>
-                    <small>Turno Noche</small>
-                  </div>
-                </td>
-                <td><span class="status-badge status-active">ACTIVO</span></td>
-                <td>
-                  <form class="block-form" action="#" method="POST">
-                    <input type="hidden" name="usuario_id" value="14">
-                    <input type="hidden" name="accion" value="bloquear">
-                    <select name="motivo_bloqueo" aria-label="Motivo de bloqueo para Peter Parker" required>
-                      <option value="baja_personal">Baja / Fin de turno</option>
-                      <option value="seguridad">Brecha de seguridad</option>
-                      <option value="normas">Incumplimiento interno</option>
-                    </select>
-                    <button type="submit" class="btn-table btn-block">Bloquear</button>
-                  </form>
-                </td>
-              </tr>
+              // Variables
+              $cat = "";
+              $rol = "";
+              $cadrol = "";
+              $cadestado = "ACTIVO";
+              $estado = "active";
+              $valorbloq = 1;
+              $cadbloq = "BLOQUEO";
 
-              <!-- Usuario 3: Camarero activo -->
-              <tr>
-                <td>
-                  <div class="user-cell">
-                    <strong>Wanda Maximoff</strong>
-                    <span>ID #EMP-019 &bull; Agente de Sala</span>
-                  </div>
-                </td>
-                <td><span class="role-pill role-waiter">CAMARERO</span></td>
-                <td>
-                  <div class="contact-cell">
-                    <span>w.maximoff@starkbistro.com</span>
-                    <small>Turno Mañana</small>
-                  </div>
-                </td>
-                <td><span class="status-badge status-active">ACTIVO</span></td>
-                <td>
-                  <form class="block-form" action="#" method="POST">
-                    <input type="hidden" name="usuario_id" value="19">
-                    <input type="hidden" name="accion" value="bloquear">
-                    <select name="motivo_bloqueo" aria-label="Motivo de bloqueo para Wanda Maximoff" required>
-                      <option value="baja_personal">Baja / Fin de turno</option>
-                      <option value="seguridad">Brecha de seguridad</option>
-                      <option value="normas">Incumplimiento interno</option>
-                    </select>
-                    <button type="submit" class="btn-table btn-block">Bloquear</button>
-                  </form>
-                </td>
-              </tr>
+              
+              // Mostramos en la web todos los usuarios en la base de datos
+              while ($row=mysqli_fetch_array($result)){
+                // Comparamos el rol de cada uno
+                if($row['rol']==0){
+                  $rol = "client";
+                  $cadrol = "CLIENTE";
+                }
 
-              <!-- Usuario 4: Cliente activo -->
-              <tr>
-                <td>
-                  <div class="user-cell">
-                    <strong>Wade Wilson</strong>
-                    <span>ID #CLI-408 &bull; Miembro Multiverso</span>
-                  </div>
-                </td>
-                <td><span class="role-pill role-client">CLIENTE</span></td>
-                <td>
-                  <div class="contact-cell">
-                    <span>deadpool@mercenario.com</span>
-                    <small>12 pedidos realizados</small>
-                  </div>
-                </td>
-                <td><span class="status-badge status-active">ACTIVO</span></td>
-                <td>
-                  <form class="block-form" action="#" method="POST">
-                    <input type="hidden" name="usuario_id" value="408">
-                    <input type="hidden" name="accion" value="bloquear">
-                    <select name="motivo_bloqueo" aria-label="Motivo de bloqueo para Wade Wilson" required>
-                      <option value="normas">Altercado en sala</option>
-                      <option value="impago">Impago o fraude</option>
-                      <option value="reservas_falsas">Reservas falsas</option>
-                    </select>
-                    <button type="submit" class="btn-table btn-block">Bloquear</button>
-                  </form>
-                </td>
-              </tr>
+                if($row['rol']==1){
+                  $rol = "waiter";
+                  $cadrol = "CAMARERO";
+                }
 
-              <!-- Usuario 5: Cliente bloqueado -->
-              <tr class="row-blocked">
-                <td>
-                  <div class="user-cell">
-                    <strong>Loki Laufeyson</strong>
-                    <span>ID #CLI-112 &bull; Motivo: Impago en Mesa Asgard</span>
-                  </div>
-                </td>
-                <td><span class="role-pill role-client">CLIENTE</span></td>
-                <td>
-                  <div class="contact-cell">
-                    <span>loki@asgard-mail.com</span>
-                    <small>Bloqueado el 10/11/2026</small>
-                  </div>
-                </td>
-                <td><span class="status-badge status-blocked">BLOQUEADO</span></td>
-                <td>
-                  <form class="block-form" action="#" method="POST">
-                    <input type="hidden" name="usuario_id" value="112">
-                    <input type="hidden" name="accion" value="desbloquear">
-                    <button type="submit" class="btn-table btn-unblock">Desbloquear Acceso</button>
-                  </form>
-                </td>
-              </tr>
+                if($row['rol']==2){
+                  $rol = "manager";
+                  $cadrol = "ENCARGADO";
+                }
 
-              <!-- Usuario 6: Camarero bloqueado -->
-              <tr class="row-blocked">
-                <td>
-                  <div class="user-cell">
-                    <strong>Brock Rumlow</strong>
-                    <span>ID #EMP-008 &bull; Motivo: Brecha de seguridad</span>
-                  </div>
-                </td>
-                <td><span class="role-pill role-waiter">CAMARERO</span></td>
-                <td>
-                  <div class="contact-cell">
-                    <span>b.rumlow@starkbistro.com</span>
-                    <small>Bloqueado el 04/11/2026</small>
-                  </div>
-                </td>
-                <td><span class="status-badge status-blocked">BLOQUEADO</span></td>
-                <td>
-                  <form class="block-form" action="#" method="POST">
-                    <input type="hidden" name="usuario_id" value="8">
-                    <input type="hidden" name="accion" value="desbloquear">
-                    <button type="submit" class="btn-table btn-unblock">Desbloquear Acceso</button>
-                  </form>
-                </td>
-              </tr>
+                // Comparamos el estado
+                if($row['baneado']==1){
+                  $cadestado = "BLOQUEADO";
+                  $estado = "blocked";
+                  $cadbloq = "DESBLOQUEAR";
+                  $valorbloq = 0;
+                }
+
+
+                echo"<tr>";
+                   echo"<td>";
+                     echo"<div class='user-cell'>";
+                       echo"<strong>".$row['nombre']."</strong>";
+                       echo"<span>ID #".$row['dni']." &bull; ".$cadrol."</span>";
+                     echo"</div>";
+                   echo"</td>";
+                   echo"<td><span class='role-pill role-".$rol."'>".$cadrol."</span></td>";
+                   echo"<td>";
+                     echo"<div class='contact-cell'>";
+                       echo"<span>".$row['email']."</span>";
+                       echo"<small>Turno Completo</small>";
+                     echo"</div>";
+                   echo"</td>";
+                   echo"<td><span class='status-badge status-".$estado."'>".$cadestado."</span></td>";
+                   echo"<td>";
+                     echo"<form class='block-form' action='actualizar_baneado.php' method='POST'>";
+                       echo"<input type='hidden' name='usuario_id' value='".$row['dni']."'>";
+                       echo"<input type='hidden' name='accion' value='".$valorbloq."'>";
+                       echo"<button type='submit' class='btn-table btn-block'>".$cadbloq."</button>";
+                     echo"</form>";
+                   echo"</td>";
+                 echo"</tr>";
+              }
+              ?>
             </tbody>
           </table>
         </div>
