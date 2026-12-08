@@ -31,7 +31,10 @@
     // Cambiamos la variable cerrada a true
     $_SESSION["cerrada"] = true;
 
-    // Redireccionamos al control de mesa
-    header("LOCATION:index.php");
+    // Mandamos el idPago por variable de sesion para generar el ticket y la mesa tambien
+    $_SESSION['idpago'] = $pago;
+    $_SESSION['mes'] = $mesa;
 
+    // Generamos el ticket para darselo al cliente
+    header("LOCATION:generar_ticket.php");
 ?>
