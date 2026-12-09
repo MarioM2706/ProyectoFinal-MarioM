@@ -1,4 +1,11 @@
 <?php
+/**
+ * Permite conectar con la base de datos.
+ *
+ *
+ * @package StarkBistro\includes\conexion
+ * @author Mario M.
+ */
 include("config.php");
 /** Establecimiento de la conexión al servidor localhost,  */
 /** con el usuario root y sin clave */

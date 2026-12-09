@@ -1,4 +1,13 @@
 <?php
+/**
+ * Comprobacion del inicio de sesion
+ *
+ * Comprueba si el usuario esta bloqueado o no existe y muestra un mensaje.
+ * Si existe redirige a la carta
+ *
+ * @package StarkBistro\Comprobar_iniciosesion
+ * @author Mario M.
+ */
     session_start();
     
      /**Conectamos con la base de datos*/

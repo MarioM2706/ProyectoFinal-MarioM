@@ -1,4 +1,11 @@
 <?php
+/**
+ * Comprueba el registro de nuevos usuarios.
+ *
+ *
+ * @package StarkBistro\Comprobarregistro
+ * @author Mario M.
+ */
     /** Iniciamos la conexion y la sesion */
     include("includes/conexion.php");
     session_start();
