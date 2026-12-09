@@ -34,12 +34,12 @@
      <h2 style="color: red;">
 
      <?php 
-      // Iniciamos sesion
+      /** Iniciamos sesion */
       session_start();
 
         if (isset($_SESSION['fallo']) && $_SESSION['fallo'] === true) { 
               echo "Ya has pedido la cuenta no puedes pedir mas rondas";
-              unset($_SESSION['fallo']); // Borra el aviso para que no siga saliendo si recargan la página
+              unset($_SESSION['fallo']); /** Borra el aviso para que no siga saliendo si recargan la página */
           }
       ?>
 
@@ -51,35 +51,35 @@
 
       <div class="session-strip">
         <?php
-          // conectamos con la base de datos
+          /** conectamos con la base de datos */
           include __DIR__ . '/../includes/conexion.php';
 
-          // Obtenemos los datos de la mesa que tiene asignada el cliente
+          /** Obtenemos los datos de la mesa que tiene asignada el cliente */
 
-          // Primero necesitamos el dni del cliente que ha iniciado la sesion
+          /** Primero necesitamos el dni del cliente que ha iniciado la sesion */
           $cliente = $_SESSION['dni'];
 
-          // Luego el nombre del usuario
+          /** Luego el nombre del usuario */
           $nombre = $_SESSION['nomu'];
 
-          // Obtenemos todos los datos de la mesa
+          /** Obtenemos todos los datos de la mesa */
           $consulta = "SELECT * FROM mesa WHERE dueño='$cliente'";
-          //echo $consulta;
+          /** echo $consulta; */
           $result = mysqli_query($conn, $consulta);
 
-          // Guardamos los datos de la mesa en una variable
+          /** Guardamos los datos de la mesa en una variable */
           $datosmesa = mysqli_fetch_assoc($result);
 
-          // Inicializamos $codmesa a 0 por si el cliente no tiene mesa asignada
+          /** Inicializamos $codmesa a 0 por si el cliente no tiene mesa asignada */
           $codmesa = 0;
 
-          // Desglosamos cada campo en una variable diferente si el array con los datos de la mesa existe
+          /** Desglosamos cada campo en una variable diferente si el array con los datos de la mesa existe */
           if ($datosmesa) {
               $codmesa = $datosmesa['codMesa'];
               $nommesa = $datosmesa['nombre'];
               $comensales = $datosmesa['comensales'];
 
-               // Mostramos los datos en la pagina
+               /** Mostramos los datos en la pagina */
               echo "<div class='strip-item'>";
                   echo "<span>Mesa asignada</span>";
                   echo "<strong>Mesa ".$codmesa." &mdash; ".$nommesa."</strong>";
@@ -105,16 +105,16 @@
     <!-- Distribución principal: Lista de artículos + Resumen económico -->
     <div class="order-layout">
         <?php
-            // Conectamos con la base de datos e iniciamos sesion
+            /** Conectamos con la base de datos e iniciamos sesion */
             include __DIR__ . '/../includes/conexion.php';
 
-            // Obtenemos el dni del usuario que tiene la sesion abierta y la fecha de hoy
+            /** Obtenemos el dni del usuario que tiene la sesion abierta y la fecha de hoy */
             $cliente = $_SESSION['dni'];
             $hoy = date('Y-m-d');
 
             
-            // Filtramos por la mesa actual del cliente y el cliente que ha iniciado sesion
-            // Si $codmesa es 0 (no tiene mesa), el total será 0
+            /** Filtramos por la mesa actual del cliente y el cliente que ha iniciado sesion */
+            /** Si $codmesa es 0 (no tiene mesa), el total será 0 */
             
             $totalProductos = 0;
             if ($codmesa > 0) {
@@ -128,12 +128,12 @@
                 $resultado = mysqli_query($conn, $consulta);
                 $fila = mysqli_fetch_assoc($resultado);
 
-                // Guardamos la cuenta del total de productos (0 si es NULL)
+                /** Guardamos la cuenta del total de productos (0 si es NULL) */
                 $totalProductos = $fila['total'] ? $fila['total'] : 0;
             }
 
-             // Mostramos los datos en la web
-                // Columna izquierda: Artículos pedidos
+             /** Mostramos los datos en la web */
+                /** Columna izquierda: Artículos pedidos */
                 echo "<section class='items-panel' aria-labelledby='titulo-articulos'>";
                 echo "<header class='panel-header'>";
                     echo "<div>";
@@ -147,16 +147,16 @@
         ?>
 
         <?php
-            // Conectamos con la base de datos e iniciamos sesion
+            /** Conectamos con la base de datos e iniciamos sesion */
             include __DIR__ . '/../includes/conexion.php';
 
-            // Obtenemos el dni del usuario que tiene la sesion abierta y la fecha de hoy
+            /** Obtenemos el dni del usuario que tiene la sesion abierta y la fecha de hoy */
             $cliente = $_SESSION['dni'];
             $hoy = date('Y-m-d');
 
-            // Solo consultamos los productos si el cliente tiene una mesa activa
+            /** Solo consultamos los productos si el cliente tiene una mesa activa */
             if ($codmesa > 0) {
-                // Consulta que obtiene los datos de cada producto y la suma de cantidades pedidas hoy en esta mesa
+                /** Consulta que obtiene los datos de cada producto y la suma de cantidades pedidas hoy en esta mesa */
                 $consulta = "SELECT p.nombre, p.precio, p.tag, SUM(pr.cantidad) AS cantidad_pedida
                             FROM producto p
                             INNER JOIN prodronda pr ON p.codProducto = pr.producto
@@ -165,11 +165,11 @@
                             GROUP BY p.codProducto, p.nombre, p.precio, p.tag";
                 $resultado = mysqli_query($conn, $consulta);
 
-                // Mostramos en la web
+                /** Mostramos en la web */
                 while ($row = mysqli_fetch_array($resultado)) {
                     $subtotal = $row['precio'] * $row['cantidad_pedida'];
 
-                    // Artículos
+                    /** Artículos */
                     echo "<article class='ordered-card'>";
                         echo "<img src='' alt='".$row['nombre']."'>";
                         echo "<div class='ordered-info'>";
@@ -193,29 +193,29 @@
 
       <!-- Formulario para solicitar la cuenta al camarero -->
        <?php
-       // Conectamos con la base de datos
+       /** Conectamos con la base de datos */
         include __DIR__ . '/../includes/conexion.php';
 
-        // Obtenemos la mesa y la comanda donde estan todas las rondas del cliente en ese dia
+        /** Obtenemos la mesa y la comanda donde estan todas las rondas del cliente en ese dia */
         $cliente = $_SESSION['dni'];
         $hoy = date('Y-m-d');
 
-        // Obtenemos la última ronda asociada a la mesa actual del cliente
+        /** Obtenemos la última ronda asociada a la mesa actual del cliente */
         $consulta = "SELECT * FROM ronda 
                      WHERE mesa = '$codmesa' AND cliente = '$cliente' AND fecha = '$hoy' 
                      ORDER BY codigoRonda DESC LIMIT 1";
 
-        //echo $consulta;
+        /** echo $consulta; */
         $resultado = mysqli_query($conn, $consulta);
         echo mysqli_error($conn);
     
-        // Guardamos los datos de la ronda en una variable
+        /** Guardamos los datos de la ronda en una variable */
         $datosronda = mysqli_fetch_assoc($resultado);
 
-        // Desglosamos cada campo en una variable diferente
+        /** Desglosamos cada campo en una variable diferente */
         $cuenta = $datosronda ? $datosronda['codigoCuenta'] : "C".$cliente;
 
-          // Ponemos los datos en el formulario usando la mesa actual del cliente
+          /** Ponemos los datos en el formulario usando la mesa actual del cliente */
           echo "<form class='request-bill-form' action='comprobar_cuenta.php' method='POST'>";
           echo "<input type='hidden' name='cuenta' value='$cuenta'>"; 
           echo "<input type='hidden' name='mesa' value='$codmesa'>";  
@@ -224,22 +224,22 @@
        ?>
 
       <?php
-    // Conectamos con la base de datos
+    /** Conectamos con la base de datos */
     include __DIR__ . '/../includes/conexion.php';
 
-    // Obtenemos el dni del usuario que tiene la sesion abierta y la fecha de hoy
+    /** Obtenemos el dni del usuario que tiene la sesion abierta y la fecha de hoy */
     $cliente = $_SESSION['dni'];
     $hoy = date('Y-m-d');
 
-    // Variables
-    $base = 0;  // Precio base
-    $iva = 10;  // Porcentaje de iva
+    /** Variables */
+    $base = 0;  /** Precio base */
+    $iva = 10;  /** Porcentaje de iva */
 
     echo "<div class='receipt-lines'>";
 
-    // Calculamos las líneas del ticket filtrando por la mesa actual ($codmesa)
+    /** Calculamos las líneas del ticket filtrando por la mesa actual ($codmesa) */
     if ($codmesa > 0) {
-        // Consulta que obtiene los datos de cada producto y la suma de cantidades pedidas hoy en esta mesa
+        /** Consulta que obtiene los datos de cada producto y la suma de cantidades pedidas hoy en esta mesa */
         $consulta = "SELECT p.nombre, p.precio, p.tag, SUM(pr.cantidad) AS cantidad_pedida
                      FROM producto p
                      INNER JOIN prodronda pr ON p.codProducto = pr.producto
@@ -248,12 +248,12 @@
                      GROUP BY p.codProducto, p.nombre, p.precio, p.tag";
         $resultado = mysqli_query($conn, $consulta);
 
-        // Recorremos solo las líneas de productos
+        /** Recorremos solo las líneas de productos */
         while ($row = mysqli_fetch_array($resultado)) {
-            $precioprod = (float)$row['precio'] * (int)$row['cantidad_pedida'];     // Precio del total de la cantidad de cada productos
-            $base = $base + $precioprod;                                            // Precio base sin iva
+            $precioprod = (float)$row['precio'] * (int)$row['cantidad_pedida'];     /** Precio del total de la cantidad de cada productos */
+            $base = $base + $precioprod;                                            /** Precio base sin iva */
 
-            // Mostramos
+            /** Mostramos */
             echo "<div class='receipt-row'>";
                 echo "<span>".$row['cantidad_pedida']."x ".$row['nombre']."</span>";
                 echo "<span>".$precioprod." €</span>";
@@ -263,8 +263,8 @@
 
     echo "</div>";
 
-    $precioiva = ($base * $iva) / 100;  // Cantidad del precio total en iva
-    $total = $base + $precioiva;        // Precio final, con todo
+    $precioiva = ($base * $iva) / 100;  /** Cantidad del precio total en iva */
+    $total = $base + $precioiva;        /** Precio final, con todo */
 
     echo "<div class='receipt-breakdown'>";
         echo "<div class='breakdown-row'>";

@@ -1,9 +1,9 @@
 <?php
-  // Incluimos la seguridad del usuario y la conexion con la base de datos
+  /** Incluimos la seguridad del usuario y la conexion con la base de datos */
   include("seguridad_user.php");
   include __DIR__ . '/../includes/conexion.php';
 
-  // Variable del cliente que tiene la sesion abierta
+  /** Variable del cliente que tiene la sesion abierta */
   $cliente = $_SESSION['dni'];
   $nombreCliente = $_SESSION['nomu'];
 ?>
@@ -65,8 +65,8 @@
     <section class="history-list" aria-label="Listado de pedidos anteriores">
 
        <?php
-            // Consulta 1 obtenemos la fecha, la hora, el numero de mesa, el nombre de la mesa,
-            // la suma total de articulos pedidos, el precio base de la cuenta pedida y el total de la cuenta
+            /** Consulta 1 obtenemos la fecha, la hora, el numero de mesa, el nombre de la mesa, */
+            /** la suma total de articulos pedidos, el precio base de la cuenta pedida y el total de la cuenta */
             $consulta = "SELECT c.idPago, c.dia AS fecha, c.hora, m.codMesa AS numero_mesa, m.nombre AS nombre_mesa,
                         SUM(pr.cantidad) AS total_articulos, SUM(pr.cantidad * p.precio) AS base_imponible, ROUND(SUM(pr.cantidad * p.precio) * 1.10, 2) AS total_cuenta
                         FROM cerrada c
@@ -81,10 +81,10 @@
             $result = mysqli_query($conn, $consulta);
             echo mysqli_error($conn);
 
-            // Recorremos cada cuenta cerrada del cliente
+            /** Recorremos cada cuenta cerrada del cliente */
             while ($row = mysqli_fetch_array($result)) {
 
-                //Obtenemos el idPago de la fila actual
+                /** Obtenemos el idPago de la fila actual */
                 $idPago = $row['idPago'];
 
                 echo "<article class='history-card'>";
@@ -100,7 +100,7 @@
                       echo "</div>";
                     echo "</header>";
 
-                    // Consulta 2 obtenemos los productos de este idPago
+                    /** Consulta 2 obtenemos los productos de este idPago */
                     $consulta2 = "SELECT p.nombre AS nombre_producto, p.tag, SUM(pr.cantidad) AS cantidad_pedida, p.precio AS precio_unitario, SUM(pr.cantidad * p.precio) AS subtotal_producto
                                   FROM ronda r
                                   INNER JOIN prodronda pr ON pr.ronda = r.codigoRonda
@@ -126,7 +126,7 @@
                     echo "<footer class='card-footer'>";
                       echo "<span class='footer-note'>".$row['total_articulos']." artículos en total &bull; IVA (10%) incluido</span>";
                       echo "<div class='reorder-form'>";
-                      // Pasamos el idPago por la url para obtenerlo en la pagina donde se generara el pdf de esa cuenta
+                      /** Pasamos el idPago por la url para obtenerlo en la pagina donde se generara el pdf de esa cuenta */
                         echo "<a href='generar_pdf_cuenta.php?idPago=".$idPago."' target='_blank' class='btn-reorder'>VER / DESCARGAR PDF</a>";
                       echo "</div>";
                     echo "</footer>";

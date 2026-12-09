@@ -37,16 +37,16 @@
 
       <!-- Mesas ocupadas -->
       <?php
-      // Conectamos con la base de datos
+      /** Conectamos con la base de datos */
        include __DIR__ . '/../includes/conexion.php';
 
-       // Consulta para obtener las mesas que estan ocupadas
+       /** Consulta para obtener las mesas que estan ocupadas */
        $consulta = "SELECT COUNT(*) AS cuentaocupada FROM mesa WHERE ocupada = 1";
 
        $resultado = mysqli_query($conn, $consulta);
         $fila = mysqli_fetch_assoc($resultado);
 
-        // Guardamos la cuenta del total de mesas ocupadas
+        /** Guardamos la cuenta del total de mesas ocupadas */
         $totalOcupadas = $fila['cuentaocupada'];
 
         echo "<div class='status-summary'>";
@@ -58,16 +58,16 @@
 
       <!-- Mesas libres -->
        <?php
-      // Conectamos con la base de datos
+      /** Conectamos con la base de datos */
        include __DIR__ . '/../includes/conexion.php';
 
-       // Consulta para obtener las mesas que estan libres
+       /** Consulta para obtener las mesas que estan libres */
        $consulta = "SELECT COUNT(*) AS cuentalibre FROM mesa WHERE ocupada = 0";
 
        $resultado = mysqli_query($conn, $consulta);
         $fila = mysqli_fetch_assoc($resultado);
 
-        // Guardamos la cuenta del total de mesas libres
+        /** Guardamos la cuenta del total de mesas libres */
         $totalLibres = $fila['cuentalibre'];
 
         echo "<div class='status-summary'>";
@@ -79,16 +79,16 @@
 
       <!-- Mesas Ocupadas -->
        <?php
-      // Conectamos con la base de datos
+      /** Conectamos con la base de datos */
        include __DIR__ . '/../includes/conexion.php';
 
-       // Consulta para obtener las mesas que estan libres
+       /** Consulta para obtener las mesas que estan libres */
        $consulta = "SELECT COUNT(*) AS cuentacuentas FROM mesa WHERE ocupada = 2";
 
        $resultado = mysqli_query($conn, $consulta);
         $fila = mysqli_fetch_assoc($resultado);
 
-        // Guardamos la cuenta del total de mesas libres
+        /** Guardamos la cuenta del total de mesas libres */
         $totalCuenta = $fila['cuentacuentas'];
 
         echo "<div class='status-summary'>";
@@ -105,19 +105,19 @@
       
     <!-- Mesas -->
      <?php
-      // Conectamos con la base de datos
+      /** Conectamos con la base de datos */
       include __DIR__ . '/../includes/conexion.php';
 
-      // Obtenemos el dia y la hora de hoy
+      /** Obtenemos el dia y la hora de hoy */
       $hoy = date('Y-m-d');
       $hora = date("H:i:s");
-      // 1. Datos de todas las mesas
+      /** 1. Datos de todas las mesas */
       $consulta = "SELECT * FROM mesa";
       $result = mysqli_query($conn, $consulta);
       echo mysqli_error($conn);
 
 
-      // Recorremos todas las mesas
+      /** Recorremos todas las mesas */
       while ($datosmesa = mysqli_fetch_array($result)) {
           $codmesa = $datosmesa['codMesa'];
           $ocupada = $datosmesa['ocupada'];
@@ -127,15 +127,15 @@
           $dueño = $datosmesa['dueño'];
           $comensales = $datosmesa['comensales'];
 
-          // Variables
+          /** Variables */
           $estado = "";
           $cadestado = "";
 
-          // Estado según si está libre u ocupada
+          /** Estado según si está libre u ocupada */
           if ($ocupada == 0) {
               $estado = "free";
               $cadestado = "LIBRE";
-              // Mostramos solo la mesa, sin productos
+              /** Mostramos solo la mesa, sin productos */
               echo "<article class='table-card is-".$estado."'>";
                 echo "<header class='table-header'>";
                   echo "<div>";
@@ -147,7 +147,7 @@
 
                 echo "<div class='table-body'>";
                   echo "<p class='client-info'>Titular: <strong>".$dueño."</strong></p>";
-                  // Formulario 2: Marcar como pagada y liberar mesa
+                  /** Formulario 2: Marcar como pagada y liberar mesa */
                   echo "<form class='payment-form' action='comprobar_pago.php' method='POST'>";
                     echo "<input type='hidden' name='mesa_id' value='".$codmesa."'>";
                     echo "<input type='hidden' name='accion' value='pagar_y_liberar'>";
@@ -180,7 +180,7 @@
               $cadestado = "Cuenta";
             }
 
-            // Lo mostramos todo
+            /** Lo mostramos todo */
             echo "<article class='table-card is-".$estado."'>";
             echo "<header class='table-header'>";
               echo "<div>";
@@ -193,14 +193,14 @@
             echo "<div class='table-body'>";
               echo "<p class='client-info'>Titular: <strong>".$dueño."</strong></p>";
       
-              // Formulario 1: Marcar productos como servidos
+              /** Formulario 1: Marcar productos como servidos */
               echo "<form class='service-form' action='añadir_servidos.php' method='POST'>";
                 echo "<input type='hidden' name='mesa_id' value='".$codmesa."'>";
                 echo "<input type='hidden' name='accion' value='actualizar_servidos'>";
       
                 echo "<div class='orders-list'>";
       
-                // 2. Pedidos de ESTA mesa en el día de hoy (usando $consulta2)
+                /** 2. Pedidos de ESTA mesa en el día de hoy (usando $consulta2) */
                 $consulta2 = "SELECT p.nombre, p.precio, p.tag, pr.ronda, pr.servido, r.codigoCuenta, SUM(pr.cantidad) AS cantidad_pedida
                               FROM producto p
                               INNER JOIN prodronda pr ON p.codProducto = pr.producto
@@ -209,16 +209,16 @@
                               GROUP BY p.codProducto, p.nombre, p.precio, p.tag";
                 $resultado2 = mysqli_query($conn, $consulta2);
       
-                // Variable del precio total de la mesa
+                /** Variable del precio total de la mesa */
                 $totalMesa = 0;
       
-                // Comprobamos si el producto esta servido o no
+                /** Comprobamos si el producto esta servido o no */
                 $est = "";
                 if(!isset($row['servido'])==1){
                   $est = "checked";
                 }
       
-                // Mostramos los productos pedidos (todos sin servir)
+                /** Mostramos los productos pedidos (todos sin servir) */
                 while ($row = mysqli_fetch_array($resultado2)) {
                     $subtotal = (float)$row['precio'] * (int)$row['cantidad_pedida'];
                     $totalMesa += $subtotal;
@@ -238,7 +238,7 @@
                 echo "<button type='submit' class='btn-action btn-serve'>GUARDAR PLATOS SERVIDOS</button>";
               echo "</form>";
       
-              // Formulario 2: Marcar como pagada y liberar mesa
+              /** Formulario 2: Marcar como pagada y liberar mesa */
               echo "<form class='payment-form' action='comprobar_pago.php' method='POST'>";
                 echo "<input type='hidden' name='mesa_id' value='".$codmesa."'>";
                 echo "<input type='hidden' name='cuenta_id' value='".!isset($row['codigoCuenta'])."'>";

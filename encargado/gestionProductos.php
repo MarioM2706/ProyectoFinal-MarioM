@@ -137,23 +137,23 @@
               <!-- Producto 1 -->
                <?php
                
-                  // Conectamos con la base de datos
+                  /** Conectamos con la base de datos */
                   include __DIR__ . '/../includes/conexion.php';
 
-                  // Obtenemos todos los datos de la tabla productos
+                  /** Obtenemos todos los datos de la tabla productos */
                   $consulta = "SELECT * FROM producto";
                   $result=mysqli_query($conn, $consulta);
                   echo mysqli_error($conn);
 
-                  // Mostramos en la web
+                  /** Mostramos en la web */
                   while ($row=mysqli_fetch_array($result)){
-                    // Variables
+                    /** Variables */
                     $categoria = "";
                     $valstock = "ok";
                     $cadstock = "OPTIMO";
                     $encarta = "checked";
 
-                    // Comprobamos que categoria es
+                    /** Comprobamos que categoria es */
                     switch ($row['cat']) {
                       case 1:
                         $categoria = "Elixires y Bebidas de Asgard";
@@ -176,7 +176,7 @@
                         break;
                     }
 
-                    // Comparamos la situacion del stock
+                    /** Comparamos la situacion del stock */
                     if($row['stock']<=10){
                       $valstock = "low";
                       $cadstock = "STOCK BAJO";

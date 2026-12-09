@@ -38,7 +38,7 @@
             <?php 
                 if (isset($_SESSION['fallo']) && $_SESSION['fallo'] === true) { 
                       echo "No te puedes bloquear a ti mismo";
-                      unset($_SESSION['fallo']); // Borra el aviso para que no siga saliendo si recargan la página
+                      unset($_SESSION['fallo']); /** Borra el aviso para que no siga saliendo si recargan la página */
                   } 
               ?>
           </h3><br>
@@ -141,14 +141,14 @@
             </thead>
             <tbody>
               <?php
-              // Conectamos con la base de datos
+              /** Conectamos con la base de datos */
               include __DIR__ . '/../includes/conexion.php';
               
-              // Obtenemos los datos de todos los usuarios
+              /** Obtenemos los datos de todos los usuarios */
               $consulta="Select * from usuario";
               $result=mysqli_query($conn,$consulta);
 
-              // Variables
+              /** Variables */
               $cat = "";
               $rol = "";
               $cadrol = "";
@@ -158,9 +158,9 @@
               $cadbloq = "BLOQUEO";
 
               
-              // Mostramos en la web todos los usuarios en la base de datos
+              /** Mostramos en la web todos los usuarios en la base de datos */
               while ($row=mysqli_fetch_array($result)){
-                // Comparamos el rol de cada uno
+                /** Comparamos el rol de cada uno */
                 if($row['rol']==0){
                   $rol = "client";
                   $cadrol = "CLIENTE";
@@ -176,7 +176,7 @@
                   $cadrol = "ENCARGADO";
                 }
 
-                // Comparamos el estado
+                /** Comparamos el estado */
                 if($row['baneado']==1){
                   $cadestado = "BLOQUEADO";
                   $estado = "blocked";

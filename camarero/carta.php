@@ -53,13 +53,13 @@
             <?php 
                 include __DIR__ . '/../includes/conexion.php';
 
-                //Lógica del fichero
+                /** Lógica del fichero */
                 $consulta="Select * from producto WHERE stock>=1 AND cat=1";
 
                 $result=mysqli_query($conn,$consulta);
 
                 while ($row=mysqli_fetch_array($result)){
-                  // Mostramos las mesas que hay en la base de datos
+                  /** Mostramos las mesas que hay en la base de datos */
                   echo "<div class='product-image'>";
                     echo "<img src='' alt=".$row['nombre'].">";
                     echo "<span class='hero-tag tag-".$row['tag']."'>IRON MAN</span>";
@@ -74,7 +74,7 @@
                           echo "<p class='product-desc'>".$row['descprod']."</p>";
                   echo "</div>";
                 }
-              //Cerramos la conexión
+              /** Cerramos la conexión */
               mysqli_close($conn);
             ?>
           </article>
@@ -90,13 +90,13 @@
             <?php 
                 include __DIR__ . '/../includes/conexion.php';
 
-                //Lógica del fichero
+                /** Lógica del fichero */
                 $consulta="Select * from producto WHERE stock>=1 AND cat=2";
 
                 $result=mysqli_query($conn,$consulta);
 
                 while ($row=mysqli_fetch_array($result)){
-                  // Mostramos las mesas que hay en la base de datos
+                  /** Mostramos las mesas que hay en la base de datos */
                   echo "<div class='product-image'>";
                     echo "<img src='' alt=".$row['nombre'].">";
                     echo "<span class='hero-tag tag-".$row['tag']."'>IRON MAN</span>";
@@ -111,7 +111,7 @@
                           echo "<p class='product-desc'>".$row['descprod']."</p>";
                   echo "</div>";
                 }
-              //Cerramos la conexión
+              /** Cerramos la conexión */
               mysqli_close($conn);
             ?>
           </article>
@@ -127,13 +127,13 @@
             <?php 
                 include __DIR__ . '/../includes/conexion.php';
 
-                //Lógica del fichero
+                /** Lógica del fichero */
                 $consulta="Select * from producto WHERE stock>=1 AND cat=3";
 
                 $result=mysqli_query($conn,$consulta);
 
                 while ($row=mysqli_fetch_array($result)){
-                  // Mostramos las mesas que hay en la base de datos
+                  /** Mostramos las mesas que hay en la base de datos */
                   echo "<div class='product-image'>";
                     echo "<img src='' alt=".$row['nombre'].">";
                     echo "<span class='hero-tag tag-".$row['tag']."'>IRON MAN</span>";
@@ -148,7 +148,7 @@
                           echo "<p class='product-desc'>".$row['descprod']."</p>";
                   echo "</div>";
                 }
-              //Cerramos la conexión
+              /** Cerramos la conexión */
               mysqli_close($conn);
             ?>
           </article>
@@ -164,13 +164,13 @@
             <?php 
                 include __DIR__ . '/../includes/conexion.php';
 
-                //Lógica del fichero
+                /** Lógica del fichero */
                 $consulta="Select * from producto WHERE stock>=1 AND cat=4";
 
                 $result=mysqli_query($conn,$consulta);
 
                 while ($row=mysqli_fetch_array($result)){
-                  // Mostramos las mesas que hay en la base de datos
+                  /** Mostramos las mesas que hay en la base de datos */
                   echo "<div class='product-image'>";
                     echo "<img src='' alt=".$row['nombre'].">";
                     echo "<span class='hero-tag tag-".$row['tag']."'>IRON MAN</span>";
@@ -185,7 +185,7 @@
                           echo "<p class='product-desc'>".$row['descprod']."</p>";
                   echo "</div>";
                 }
-              //Cerramos la conexión
+              /** Cerramos la conexión */
               mysqli_close($conn);
             ?>
           </article>
