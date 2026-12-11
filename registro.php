@@ -26,7 +26,7 @@
             <?php 
                 if (isset($_SESSION['registrado']) && $_SESSION['registrado'] === true) { 
                       echo "Usuario ya registrado";
-                      unset($_SESSION['registrado']); // Borra el aviso para que no siga saliendo si recargan la página
+                      unset($_SESSION['registrado']); /** Borra el aviso para que no siga saliendo si recargan la página */
                   } 
               ?>
           </h4><br>

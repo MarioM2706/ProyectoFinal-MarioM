@@ -91,7 +91,7 @@
           <li>Control de turnos y estado de cuentas</li>
         </ul>
 
-        <a href="gestionar-usuarios.html" class="btn-module btn-cyan">ACCEDER A USUARIOS</a>
+        <a href="gestionUsuarios.php" class="btn-module btn-cyan">ACCEDER A USUARIOS</a>
       </article>
 
       <!-- Módulo 2: Gestionar Productos -->
@@ -116,7 +116,7 @@
           <li>Control de disponibilidad en tiempo real</li>
         </ul>
 
-        <a href="gestionar-productos.html" class="btn-module btn-gold">ACCEDER A PRODUCTOS</a>
+        <a href="gestionProductos.php" class="btn-module btn-gold">ACCEDER A PRODUCTOS</a>
       </article>
 
       <!-- Módulo 3: Gestionar Cuentas -->

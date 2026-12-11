@@ -1,0 +1,14 @@
+{
+    "require": {
+        "mpdf/mpdf": "^8.3",
+        "mike42/escpos-php": "^2.2"
+    },
+    "require-dev": {
+        "phpdocumentor/shim": "^3.10"
+    },
+    "config": {
+        "allow-plugins": {
+            "phpdocumentor/shim": true
+        }
+    }
+}

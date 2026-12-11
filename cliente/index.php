@@ -21,6 +21,7 @@
         <h1>STARK BISTRO</h1>
       </div>
       <nav class="nav-links">
+        <a href="historial_pedidos.php" class="active">Mis pedidos</a>
         <a href="../includes/cerrarsesion.php" class="btn-nav">Cerrar Sesion</a>
       </nav>
     </div>
@@ -55,17 +56,17 @@
           <?php 
             include __DIR__ . '/../includes/conexion.php';
 
-            //Lógica del fichero
+            /** Lógica del fichero */
             $consulta="Select * from mesa";
 
             $result=mysqli_query($conn,$consulta);
 
             while ($row=mysqli_fetch_array($result)){
-              // Si la mesa esta ocupada $ocu=disabled si esta libre $ocu=required
+              /** Si la mesa esta ocupada $ocu=disabled si esta libre $ocu=required */
               $ocu = "required";
               $estado = $row['ocupada'];
 
-              // Variables para deshabilitar el enlace si la mesa esta ocupada
+              /** Variables para deshabilitar el enlace si la mesa esta ocupada */
               $botondesac = "";
 
               if($estado==1){
@@ -75,7 +76,7 @@
                 $ocu = "required";
               }
 
-              // Mostramos las mesas que hay en la base de datos
+              /** Mostramos las mesas que hay en la base de datos */
               $cod=$row['codMesa'];
               echo "<label class='table-option'>";
               echo "<input type='radio' name='mesa_seleccionada' value=".$row['codMesa']." ".$ocu.">";
@@ -95,7 +96,7 @@
             }
 
 
-          //Cerramos la conexión
+          /** Cerramos la conexión */
           mysqli_close($conn);
           ?>
         </div>

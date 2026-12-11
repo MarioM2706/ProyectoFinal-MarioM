@@ -188,6 +188,11 @@ body {
   box-shadow: 0 0 8px var(--free-green);
 }
 
+.summary-pill.bill .dot {
+  background-color: var(--stark-gold);
+  box-shadow: 0 0 8px var(--stark-gold);
+}
+
 /* Cuadrícula de mesas */
 .tables-grid {
   display: grid;
@@ -212,6 +217,10 @@ body {
 
 .table-card.is-free {
   border-top: 5px solid var(--free-green);
+}
+
+.table-card.is-bill {
+  border-top: 5px solid var(--stark-gold);
 }
 
 /* Cabecera de cada mesa */
@@ -263,6 +272,12 @@ body {
   border: 1px solid rgba(34, 197, 94, 0.45);
 }
 
+.badge-bill {
+  background-color: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+}
+
 /* Cuerpo de la mesa */
 .table-body {
   padding: 1.4rem;
@@ -285,6 +300,15 @@ body {
   color: var(--text-muted);
   background-color: rgba(34, 197, 94, 0.06);
   border: 1px dashed rgba(34, 197, 94, 0.3);
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+}
+
+.bill-message {
+  font-size: 0.88rem;
+  color: #fbbf24;
+  background-color: rgba(245, 158, 11, 0.08);
+  border: 1px dashed rgba(245, 158, 11, 0.4);
   padding: 0.85rem 1rem;
   border-radius: 8px;
 }

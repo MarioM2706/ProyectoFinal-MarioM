@@ -27,7 +27,7 @@
             <?php 
                 if (isset($_SESSION['fallo']) && $_SESSION['fallo'] === true) { 
                       echo "El usuario no existe o esta bloqueado";
-                      unset($_SESSION['fallo']); // Borra el aviso para que no siga saliendo si recargan la página
+                      unset($_SESSION['fallo']); /** Borra el aviso para que no siga saliendo si recargan la página */
                   } 
               ?>
           </h4><br>
